@@ -6,7 +6,6 @@ export default function OnboardingLayout() {
       <Stack.Screen name="index" />
       <Stack.Screen name="purpose-detail" />
       <Stack.Screen name="details" />
-      <Stack.Screen name="birth-place" />
       <Stack.Screen name="chart-reveal" />
     </Stack>
   );
