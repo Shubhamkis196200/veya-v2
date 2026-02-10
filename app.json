@@ -30,6 +30,19 @@
     "plugins": [
       "expo-router",
       "expo-font"
-    ]
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "c5cb051b-573a-43d4-b072-490122f5ef5a"
+      }
+    },
+    "owner": "shubham987654",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/c5cb051b-573a-43d4-b072-490122f5ef5a"
+    }
   }
 }

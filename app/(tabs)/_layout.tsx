@@ -1,45 +1,78 @@
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { Colors } from '../../src/constants/theme';
+import { View, StyleSheet, Platform } from 'react-native';
 
 export default function TabsLayout() {
   return (
     <Tabs screenOptions={{
       headerShown: false,
-      tabBarActiveTintColor: Colors.primary,
-      tabBarInactiveTintColor: Colors.textMuted,
+      tabBarActiveTintColor: '#7C5CFC',
+      tabBarInactiveTintColor: '#9E9EBF',
       tabBarStyle: {
-        backgroundColor: Colors.surface,
-        borderTopColor: Colors.border,
-        borderTopWidth: 0.5,
-        paddingTop: 4,
-        height: 88,
+        backgroundColor: '#FFFFFF',
+        borderTopWidth: 0,
+        elevation: 0,
+        shadowColor: '#1A1A2E',
+        shadowOffset: { width: 0, height: -2 },
+        shadowOpacity: 0.05,
+        shadowRadius: 12,
+        paddingTop: 6,
+        height: Platform.OS === 'ios' ? 88 : 68,
       },
       tabBarLabelStyle: {
         fontSize: 11,
-        fontWeight: '500',
+        fontWeight: '600',
+        letterSpacing: 0.2,
       },
     }}>
       <Tabs.Screen name="index" options={{
         title: 'Today',
-        tabBarIcon: ({ color, size }) => <Ionicons name="sunny-outline" size={size} color={color} />,
+        tabBarIcon: ({ color, focused }) => (
+          <View style={focused ? styles.activeIconContainer : undefined}>
+            <Ionicons name={focused ? 'sunny' : 'sunny-outline'} size={22} color={color} />
+          </View>
+        ),
       }} />
       <Tabs.Screen name="chat" options={{
         title: 'Chat',
-        tabBarIcon: ({ color, size }) => <Ionicons name="chatbubble-ellipses-outline" size={size} color={color} />,
+        tabBarIcon: ({ color, focused }) => (
+          <View style={focused ? styles.activeIconContainer : undefined}>
+            <Ionicons name={focused ? 'chatbubble-ellipses' : 'chatbubble-ellipses-outline'} size={22} color={color} />
+          </View>
+        ),
       }} />
       <Tabs.Screen name="explore" options={{
         title: 'Explore',
-        tabBarIcon: ({ color, size }) => <Ionicons name="compass-outline" size={size} color={color} />,
+        tabBarIcon: ({ color, focused }) => (
+          <View style={focused ? styles.activeIconContainer : undefined}>
+            <Ionicons name={focused ? 'compass' : 'compass-outline'} size={22} color={color} />
+          </View>
+        ),
       }} />
       <Tabs.Screen name="rituals" options={{
         title: 'Rituals',
-        tabBarIcon: ({ color, size }) => <Ionicons name="moon-outline" size={size} color={color} />,
+        tabBarIcon: ({ color, focused }) => (
+          <View style={focused ? styles.activeIconContainer : undefined}>
+            <Ionicons name={focused ? 'moon' : 'moon-outline'} size={22} color={color} />
+          </View>
+        ),
       }} />
       <Tabs.Screen name="profile" options={{
         title: 'You',
-        tabBarIcon: ({ color, size }) => <Ionicons name="person-outline" size={size} color={color} />,
+        tabBarIcon: ({ color, focused }) => (
+          <View style={focused ? styles.activeIconContainer : undefined}>
+            <Ionicons name={focused ? 'person' : 'person-outline'} size={22} color={color} />
+          </View>
+        ),
       }} />
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  activeIconContainer: {
+    backgroundColor: 'rgba(124, 92, 252, 0.08)',
+    borderRadius: 12,
+    padding: 6,
+  },
+});
